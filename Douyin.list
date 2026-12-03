@@ -1,43 +1,71 @@
 # 自定义抖音分流规则
-# 更新时间：2026-02-13
-# 包含：直播流、视频CDN、API、静态资源
+# 更新时间：2026-12-03
+# 原则：只收抖音本体及抖音生态（火山版/多闪/支付/电商/开放平台）域名。
+# 字节其他产品（汽水音乐、西瓜视频、今日头条）和字节共享基础设施域名不在此列：
+# 它们已被 CN_域 规则集收录、走本地直连，避免抖音组改走代理时被误带出去。
+# 对照来源：MetaCubeX meta-rules-dat geosite/douyin + 本机抓包日志补遗。
 
-# === 核心漏网之鱼 (根据日志补充) ===
-DOMAIN-SUFFIX,zjcdn.com
-DOMAIN-SUFFIX,bytegecko.com
-DOMAIN-SUFFIX,ecombdimg.com
-DOMAIN-SUFFIX,bdurl.net
-DOMAIN-SUFFIX,kuiniuca.com
-DOMAIN-SUFFIX,qishui.com
-DOMAIN-SUFFIX,zijieapi.com
-
-# === 抖音核心域名 ===
+# === 抖音核心 ===
+DOMAIN-SUFFIX,douyin.com
+DOMAIN-SUFFIX,iesdouyin.com
+DOMAIN-SUFFIX,iesdouyin.net
 DOMAIN-SUFFIX,amemv.com
+DOMAIN-SUFFIX,amemv.cn
+DOMAIN-SUFFIX,amemv.net
 DOMAIN-SUFFIX,douyinstatic.com
 DOMAIN-SUFFIX,douyinpic.com
-DOMAIN-SUFFIX,snssdk.com
-DOMAIN-SUFFIX,iesdouyin.com
 DOMAIN-SUFFIX,douyincdn.com
-DOMAIN-SUFFIX,douyin.com
+DOMAIN-SUFFIX,douyinvod.com
+DOMAIN-SUFFIX,douyinfe.com
 DOMAIN-SUFFIX,douyinliving.com
+DOMAIN-SUFFIX,idouyinpic.com
+DOMAIN-SUFFIX,idouyinstatic.com
+DOMAIN-SUFFIX,idouyinvod.com
+DOMAIN-SUFFIX,idouyinliving.com
+DOMAIN-SUFFIX,douyinact.com
+DOMAIN-SUFFIX,douyinact.net
+DOMAIN-SUFFIX,ieshuodong.cn
+DOMAIN-SUFFIX,ieshuodong.net
 DOMAIN-KEYWORD,douyin
 
-#增加苹果端漏网之鱼
-#核心视频流与 CDN (iOS 高频使用)
-DOMAIN-SUFFIX,bytev.com         # 核心视频流域名，iOS 极其依赖
-DOMAIN-SUFFIX,bytev04.com       # 备用视频流
-DOMAIN-SUFFIX,bytev4.com        # 备用视频流
-DOMAIN-SUFFIX,volces.com        # 火山引擎 (字节云)，iOS 端分发配置的关键
-DOMAIN-SUFFIX,vopstatp.com      # 静态资源分发
+# === 抖音生态（支付/电商/开放平台） ===
+DOMAIN-SUFFIX,douyinpay.com
+DOMAIN-SUFFIX,ulpay.com
+DOMAIN-SUFFIX,douyinec.com
+DOMAIN-SUFFIX,open-douyin.com
+DOMAIN-SUFFIX,douyinmusicpromotion.com
+DOMAIN-SUFFIX,boxdouyin.com
 
-#补全 API 与 SDK 关联域名
-DOMAIN-SUFFIX,pstatp.com        # 字节跳动核心静态资源/配置域名
-DOMAIN-SUFFIX,byteimg.com       # 图片、头像加载
-DOMAIN-SUFFIX,bytedance.com     # 字节母公司域名，部分鉴权会用到
-DOMAIN-SUFFIX,toutiaoapi.com    # 早期头条系 SDK 残留，iOS 仍有调用
-DOMAIN-SUFFIX,ixigua.com        # 西瓜视频与抖音内容互通的域名
+# === 抖音火山版（原火山小视频）与多闪 ===
+DOMAIN-SUFFIX,huoshan.com
+DOMAIN-SUFFIX,huoshancdn.com
+DOMAIN-SUFFIX,huoshanimg.com
+DOMAIN-SUFFIX,huoshanlive.com
+DOMAIN-SUFFIX,huoshanstatic.com
+DOMAIN-SUFFIX,huoshanvod.com
+DOMAIN-SUFFIX,huoshanvideo.cn
+DOMAIN-SUFFIX,huoshanvideo.net
+DOMAIN-SUFFIX,huoshanzhibo.com
+DOMAIN-SUFFIX,ihuoshanimg.com
+DOMAIN-SUFFIX,ihuoshanlive.com
+DOMAIN-SUFFIX,ihuoshanstatic.com
+DOMAIN-SUFFIX,ihuoshanvod.com
+DOMAIN-SUFFIX,duoshan.com
 
-#直播与特殊业务
-DOMAIN-SUFFIX,douyinpay.com     # 抖音支付
-DOMAIN-SUFFIX,byteintl.com      # 部分国际化组件调用
-DOMAIN-SUFFIX,zijieapi.com      # (你规则中已有，建议确保覆盖 sub-domain)
+# === 字节共享 SDK / 视频流（未被 CN_域 收录，必须留在此处防落到漏网之鱼） ===
+DOMAIN-SUFFIX,snssdk.com
+DOMAIN-SUFFIX,bytev.com
+DOMAIN-SUFFIX,bytev04.com
+DOMAIN-SUFFIX,bytev4.com
+DOMAIN-SUFFIX,vopstatp.com
+DOMAIN-SUFFIX,byteintl.com
+
+# === 已剔除（2026-12-03，均由 CN_域 直连覆盖） ===
+# qishui.com —— 汽水音乐（独立产品，曾误入本表导致汽水音乐被分流出境）
+# ixigua.com —— 西瓜视频（独立产品）
+# toutiaoapi.com —— 今日头条 SDK（独立产品）
+# volces.com / volcengine.com —— 火山引擎企业云，大量第三方服务共用
+# pstatp.com / byteimg.com / bytednsdoc.com / zijieapi.com / zjcdn.com /
+# bdurl.net / kuiniuca.com / bytegecko.com / ecombdimg.com / bytedance.com /
+# hypercachenode.com / supercachenode.com / supercachenet.com / ultracachenode.com
+# —— 字节共享基础设施，CN_域 已收录
